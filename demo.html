@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F2A26">
+<title>Kori OS · The Rivera family's Tuesday</title>
+<style>
+@font-face{font-family:"DM Sans";src:url(dm-sans.ttf) format("truetype");font-weight:100 1000;font-style:normal;font-display:swap}
+:root{color-scheme:light;--paper:#eef3ea;--surface:#fff;--surface2:#f4f7f2;--mist:#d6e2da;--line:#c3d3c8;--ink:#0a1c19;--secondary:#4d6159;--spruce:#0f2a26;--pine:#1b433c;--coral:#ff7a59;--ember:#a33d22;--sage:#9fb8a4;--tide:#8fd3e3;--lichen:#c8d86a;--lilac:#c3b6f2;--shell:#f7e6dc;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--radius:18px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,a,select,textarea,input{touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ember);outline-offset:3px}button:disabled{cursor:default;opacity:.5}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.1;letter-spacing:-.043em}h1{font-size:clamp(2.2rem,4vw,4.1rem);font-weight:660;max-width:23ch}h2{font-size:1.47rem;font-weight:660}h3{font-size:1.12rem;font-weight:700}h4{font-size:1rem}b,strong{font-weight:680}a{color:inherit}button{border:0;background:none}[hidden]{display:none!important}.skip{position:absolute;left:1rem;top:-4rem;z-index:4;background:var(--lichen);padding:.5rem}.skip:focus{top:.5rem}.screenreader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{border-bottom:1px solid var(--line);background:rgba(244,247,242,.96)}.shell,.bar{max-width:1436px;margin:auto;padding-inline:clamp(1rem,4vw,4.1rem)}.bar{min-height:70px;display:flex;align-items:center;gap:1.8rem}.wordmark{color:var(--ink);font-size:1.8rem;font-weight:780;line-height:1;letter-spacing:-.09em;display:flex;gap:.48rem;align-items:center;flex:none}.wordmark svg{height:1.3rem;width:1.3rem;margin-right:.05rem}.os{font:650 .77rem/1.4 var(--mono);letter-spacing:.04em;color:var(--coral);background:var(--spruce);padding:.17rem .34rem;border-radius:5px}.tabs{display:flex;gap:.25rem;align-items:center}.tabs button{font-weight:640;color:var(--secondary);padding:.52rem .87rem;border-radius:100px;white-space:nowrap}.tabs button[aria-current="page"]{color:var(--paper);background:var(--spruce)}.tabs button:hover:not([aria-current="page"]){background:var(--mist)}.demostatus{margin-left:auto;color:var(--secondary);font-size:.86rem;display:flex;gap:.45rem;align-items:center}.demostatus i{width:.53rem;height:.53rem;background:var(--lichen);border:1px solid #65783e;border-radius:50%}
+.intro{padding-top:clamp(1.65rem,3.4vw,3.25rem);padding-bottom:1.4rem;display:flex;align-items:end;justify-content:space-between;gap:2rem}.intro h1{margin:.4rem 0 .45rem}.intro p{max-width:65ch;color:var(--secondary);font-size:1.04rem}.eyebrow{font:650 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--secondary)}.intro .aside{font-size:.88rem;max-width:25rem;line-height:1.5}
+.preset,.actions,.pick{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.preset{padding-bottom:1.05rem}.btn,.quiet,.pillbtn,.mini,.dangerbtn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;line-height:1.25;padding:.56rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:630;font-size:.94rem}.btn.primary{background:var(--coral);border-color:var(--coral);color:var(--ink)}.btn.primary:hover{background:#ff9075}.btn.soft{background:var(--lichen);border-color:var(--lichen)}.btn:hover:not(:disabled),.pillbtn:hover,.mini:hover,.dangerbtn:hover{border-color:var(--ember)}.quiet{background:transparent;border-color:transparent;color:var(--secondary);min-height:42px}.quiet:hover{text-decoration:underline}.pillbtn{font-size:.89rem;border-radius:100px;min-height:38px;padding:.45rem .74rem}.pillbtn.active{background:var(--spruce);color:var(--paper);border-color:var(--spruce)}.mini{min-height:38px;font-size:.88rem;background:var(--surface2)}.dangerbtn{background:#fff4f0;color:#973a27}.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.02fr) minmax(248px,.77fr);gap:.95rem;align-items:start}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;box-shadow:0 4px 14px -13px #0f2a2655}.card .head{padding:1rem 1.15rem;background:var(--surface2);border-bottom:1px solid var(--mist);display:flex;align-items:center;gap:.65rem;min-height:72px}.person{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:720;font-size:1rem;letter-spacing:-.035em}.maya{background:var(--lichen)}.diego{background:var(--tide)}.jo{background:#f2c6a0}.work{background:var(--lilac)}.head .crumb{font-size:.8rem;color:var(--secondary);margin-top:.13rem}.thread{padding:1rem 1.15rem .85rem;display:flex;flex-direction:column;gap:.7rem}.thread:empty{display:none}.message{max-width:96%}.message p{font-size:.99rem;line-height:1.43;overflow-wrap:anywhere}.message.user{align-self:end;background:#eff2ed;padding:.63rem .83rem;border-radius:15px 15px 3px 15px}.message.in{align-self:start}.message.kori{padding-left:.75rem;border-left:3px solid var(--coral)}.message label,.message strong.speaker{font:650 .69rem/1.3 var(--mono);letter-spacing:.04em;color:var(--secondary);display:block;margin:0 0 .3rem;text-transform:uppercase}.message.sms{border-radius:15px 15px 15px 3px;background:#e7f3f4;padding:.62rem .8rem}.message.limit{color:var(--secondary);font-size:.88rem}.bubblelist{max-height:390px;overflow:auto;scrollbar-color:var(--line) transparent;scrollbar-width:thin;overscroll-behavior:contain}.card .foot{padding:.1rem 1.15rem 1rem}.foot .actions{margin-top:.5rem}.foot .small{margin-top:.48rem}.small{font-size:.86rem;line-height:1.42;color:var(--secondary)}.note{font-size:.88rem;color:var(--secondary);padding:.75rem 1rem;border-radius:11px;background:var(--surface2)}.note strong{color:var(--ink)}.fact{margin:.9rem 1.15rem 0;border-left:3px solid var(--sage);padding:0 0 0 .72rem;color:var(--secondary);font-size:.9rem}.empty{min-height:126px;padding:1.35rem 1.15rem;display:grid;align-content:center;gap:.45rem;color:var(--secondary)}.empty b{color:var(--ink)}.stepflag,.status{font:700 .71rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.035em}.stepflag{color:var(--ember)}
+.ledger{background:var(--spruce);color:var(--paper);border-color:var(--spruce);padding:1.15rem 1.23rem}.ledger .eyebrow{color:var(--sage)}.ledger h2{margin:.33rem 0 1rem}.ledger dl{margin:0}.ledger .row{padding:.7rem 0;border-top:1px solid #36544b}.ledger dt{color:#b2c8b7;font-size:.85rem}.ledger dd{margin:.16rem 0 0;font-weight:650;font-size:1rem}.seal{display:inline-block;padding:.2rem .52rem;font-size:.74rem;font-weight:700;color:#fbdecf;background:#57372e;border-radius:100px;margin-top:.32rem}.seal.yes{color:#18382d;background:var(--lichen)}.ledger .small{color:#c0d0c3;margin-top:.8rem}.ledger ul{margin:.55rem 0 0;padding:0;list-style:none;color:#d7e2d9;font-size:.88rem}.ledger li{padding-left:.75rem;position:relative;margin-bottom:.3rem}.ledger li::before{content:"";position:absolute;left:0;top:.58rem;width:4px;height:4px;border-radius:99px;background:var(--sage)}
+.extras{margin-top:1rem;display:grid;gap:.65rem}.extras details,.disclose{border:1px solid var(--line);border-radius:12px;background:#f8faf6}.extras details summary,.disclose summary{cursor:pointer;font-weight:630;padding:.76rem 1rem}.extras details[open] summary,.disclose[open] summary{border-bottom:1px solid var(--mist)}.optbody{padding:1rem;display:grid;gap:.85rem}.rowcontrols{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}label.field{display:grid;gap:.35rem;color:var(--secondary);font-size:.89rem;font-weight:600;flex:1;min-width:9.5rem}.field select,.field input,.field textarea,textarea.dump{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:.52rem .65rem;color:var(--ink);min-height:40px}.field select:disabled{color:var(--secondary);opacity:.7}.actions.split{justify-content:space-between}.divider{margin:1rem 0;border:0;border-top:1px solid var(--mist)}.section{padding-bottom:1.3rem}.twocol{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.45fr);gap:1rem;align-items:start}.inner{padding:1.25rem}.inner h2{margin-bottom:.65rem}.inner h3{margin:.9rem 0 .35rem}.inner .eyebrow{margin-bottom:.35rem}.inner p+p{margin-top:.4rem}.realcopy{max-width:72ch;color:var(--secondary)}textarea.dump{min-height:165px;resize:vertical;margin:.65rem 0;font-size:1rem}.resultrow{border-top:1px solid var(--mist);padding:.88rem 0;display:grid;grid-template-columns:5.7rem minmax(0,1fr);gap:.5rem;align-items:start}.resultrow:first-of-type{margin-top:.7rem}.resultrow b{display:block;overflow-wrap:anywhere}.resultrow p{font-size:.94rem;color:var(--secondary);margin:.14rem 0 .25rem}.resultrow .actions{margin-top:.5rem}.route{display:inline-block;font:650 .72rem/1.5 var(--mono);width:max-content;max-width:100%;text-transform:uppercase;letter-spacing:.02em;padding:.22rem .48rem;border-radius:5px;color:var(--ink)}.do{background:var(--coral)}.defer{background:var(--tide)}.delegate{background:var(--lichen)}.automate{background:var(--lilac)}.letgo{background:#c5d6c7}.replace{background:var(--shell)}.contextline{display:grid;grid-template-columns:minmax(120px,.48fr) minmax(0,1fr);gap:.75rem;padding:.7rem 0;border-top:1px solid var(--mist);align-items:baseline}.contextline p{color:var(--secondary)}.viewselect{margin-bottom:.8rem}.footer{border-top:1px solid var(--line);padding:1rem 0 1.7rem;margin-top:1.5rem;display:flex;gap:1rem;justify-content:space-between;align-items:center}.footer p{color:var(--secondary);font-size:.83rem;max-width:76ch}.resetdialog{max-width:min(400px,90vw);border:1px solid var(--line);border-radius:16px;padding:1.4rem;background:var(--paper);color:var(--ink)}.resetdialog::backdrop{background:#0f2a2680}.resetdialog .actions{margin-top:1rem}
+@media(max-width:1080px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ledger{grid-column:1/-1}.ledger dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}.ledger .small{margin-top:.4rem}}
+@media(max-width:730px){.bar{flex-wrap:wrap;gap:.55rem 1rem;padding-block:.75rem}.tabs{order:3;overflow-x:auto;width:100%}.tabs button{font-size:.94rem;min-height:39px}.demostatus{font-size:.78rem}.intro{align-items:start;gap:.5rem;flex-direction:column}.intro .aside{display:none}.layout,.twocol{grid-template-columns:1fr}.ledger{grid-column:auto}.ledger dl{grid-template-columns:1fr}.ledger .row{padding:.55rem 0}.ledger dl{gap:0}.shell,.bar{padding-inline:1rem}.bubblelist{max-height:none}.footer{align-items:start;flex-wrap:wrap}.card .head{min-height:65px}.contextline{grid-template-columns:1fr;gap:.2rem}.resultrow{grid-template-columns:5.2rem minmax(0,1fr)}.intro p{font-size:.99rem}.extras{margin-top:.75rem}}
+@media(prefers-reduced-motion:no-preference){.newmessage{animation:entry .23s ease}@keyframes entry{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}}
+@media print{.top,.preset,.footer,.extras,.actions,.resetdialog{display:none!important}.intro{padding-top:.3in}.layout{display:block}.card{break-inside:avoid;margin-bottom:.13in}.ledger{color:#0a1c19;background:#fff}.bubblelist{max-height:none}.shell{padding:0}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to demo</a>
+<header class="top"><div class="bar">
+<div class="wordmark" aria-label="Kori OS"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3" stroke="#1B433C" stroke-width="2.2" fill="none"/><circle cx="12" cy="12" r="3.8" fill="#FF7A59"/></svg><span>kori</span><span class="os">OS</span></div>
+<nav class="tabs" aria-label="Demo scenes"><button type="button" data-tab="pickup">Pickup change</button><button type="button" data-tab="tasks">Task dump</button><button type="button" data-tab="brain">Family brain</button></nav><span class="demostatus"><i aria-hidden="true"></i>Interactive prototype</span></div></header>
+<main class="shell" id="main" tabindex="-1"></main>
+<div class="shell"><footer class="footer"><p>Fictional family and simulated apps. Changes stay in this browser. No messages, bookings, or purchases leave this demo.</p><button class="quiet" type="button" data-act="reset-all">Reset demo</button></footer></div>
+<dialog class="resetdialog" id="confirm-reset"><h2>Start fresh?</h2><p style="margin-top:.65rem">Clear this demo’s conversations, saved preferences, and task lists in this browser.</p><div class="actions"><button type="button" class="btn" data-act="cancel-reset">Keep my place</button><button type="button" class="btn primary" data-act="confirm-reset">Reset demo</button></div></dialog>
+<div id="announce" class="screenreader" role="status" aria-live="polite"></div>
+<script type="text/plain" id="font-license">Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+</script>
+<script>
+'use strict';
+const KEY='kori-rivera-investor-demo-v2';
+const people={Maya:'Maya',Diego:'Diego',Jo:'Nana Jo'};
+const defaults={origin:'Claude',diegoChannel:'Text message',first:'Diego',nanaRide:true,siteEnd:975,door:'',doorUnclear:false};
+function newPickup(){return {time:990,revision:1,started:false,needsDoor:false,moved:false,finished:false,owner:null,requests:[],originMessages:[],focusRecipient:'Diego',prior:{who:'Jo',time:1050}}}
+function makeState(){return {schema:2,prefs:{...defaults},pickup:newPickup(),tasks:[],taskSeq:0}}
+function restore(){try{const data=JSON.parse(localStorage.getItem(KEY));if(data&&data.schema===2&&data.prefs&&data.pickup&&Array.isArray(data.pickup.requests)&&Array.isArray(data.tasks))return data}catch{}return makeState()}
+let state=restore(), page='pickup', brainViewer='Maya', taskSpeaker='Maya', taskReceiver='Diego', draftBy={}, scrollTargets=[], restoreFocusName='', storageAvailable=true;
+const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=document.querySelector('#main');
+function store(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{storageAvailable=false}}
+function time(min){const hour=Math.floor(min/60);return String(hour%12||12)+':'+String(min%60).padStart(2,'0')}
+function person(id){return people[id]||id}
+function clockRange(start,end){return time(start)+'–'+time(end)}
+function btn(label,act,kind='',data='',disabled=false){return '<button type="button" class="btn '+kind+'" data-act="'+act+'"'+(data?' data-val="'+html(data)+'"':'')+(disabled?' disabled':'')+'>'+html(label)+'</button>'}
+function smallBtn(label,act,val,disabled=false){return '<button type="button" class="mini" data-act="'+act+'" data-val="'+html(val)+'"'+(disabled?' disabled':'')+'>'+html(label)+'</button>'}
+function selectBox(title,id,current,options,disabled=false){return '<label class="field">'+html(title)+'<select data-select="'+id+'"'+(disabled?' disabled':'')+'>'+options.map(o=>'<option value="'+html(o[0])+'"'+(String(current)===String(o[0])?' selected':'')+'>'+html(o[1])+'</option>').join('')+'</select></label>'}
+function intro(label,title,description){return '<div class="intro"><div><div class="eyebrow">'+html(label)+'</div><h1>'+html(title)+'</h1><p>'+html(description)+'</p></div></div>'}
+function avatar(role){return '<span class="person '+({Maya:'maya',Diego:'diego',Jo:'jo',Work:'work'}[role])+'" aria-hidden="true">'+(role==='Jo'?'J':html(role[0]))+'</span>'}
+function panelHead(who,title,channel){return '<div class="head">'+avatar(who)+'<div><h2>'+html(title)+'</h2><div class="crumb">'+html(channel)+'</div></div></div>'}
+function msg(who,txt,type){return '<div class="message '+type+'"><strong class="speaker">'+html(who)+'</strong><p>'+html(txt)+'</p></div>'}
+function publish(txt){store();render();document.querySelector('#announce').textContent=txt||''}
+function addOrigin(txt,role='Kori'){state.pickup.originMessages.push({role,txt});scrollTargets.push('origin-log')}
+function phase(p=state.pickup){if(!p.started)return 'idle';if(p.finished)return 'done';if(p.owner)return 'covered';if(p.needsDoor)return 'question';if(activeRequest(p))return 'waiting';return 'gap'}
+function activeRequest(p=state.pickup){return p.requests.find(r=>r.rev===p.revision&&r.status==='pending')||null}
+function eligible(who){const p=state.pickup,c=state.prefs;return who==='Diego'?Number(c.siteEnd)+12<=p.time:(c.nanaRide&&p.time>=14*60&&p.time+20<=19*60+40)}
+function nextEligible(){const p=state.pickup,c=state.prefs;const order=c.first==='Jo'?['Jo','Diego']:['Diego','Jo'];return order.find(w=>eligible(w)&&!p.requests.some(r=>r.rev===p.revision&&r.to===w))||null}
+function doorForRide(){return state.prefs.door||'front desk'}
+function nextRequest(prefix=''){
+ const p=state.pickup;if(!p.started||p.owner||p.finished||p.needsDoor||activeRequest())return;
+ const to=nextEligible();
+ if(!to){addOrigin(prefix+(p.moved?'Your four o’clock meeting is on the calendar. ':'Your meeting is still at three. ')+'Ava’s '+time(p.time)+' ride is open. '+(p.moved?'I’d line up another approved driver before counting this one covered.':'I’d keep the three o’clock slot if you can take her. Can you?'));return}
+ const snap={id:'r'+p.revision+'-'+to,rev:p.revision,to,time:p.time,place:'Rapids Dance on 8th Street',door:doorForRide(),status:'pending',channel:to==='Diego'?state.prefs.diegoChannel:'Text message'};
+ p.requests.push(snap);p.focusRecipient=to;
+ const why=to==='Diego'?'Diego gets off the Hartley site at '+time(Number(state.prefs.siteEnd))+' and the studio is 12 minutes away.':'Nana offered weekday rides and this one ends before dark.';
+ const ending=p.moved?'I’ll update you when there’s a yes.':'I’ll move your call when there’s a yes.';
+ addOrigin(prefix+why+' I’m asking '+(to==='Diego'?'him':'her')+' about '+time(p.time)+'. '+ending);
+ scrollTargets.push('helper-log');
+}
+function startPickup(){
+ const p=state.pickup;if(p.started)return;p.started=true;addOrigin('Can you move my three o’clock client meeting to four?','Maya');
+ const lead=(nextEligible()?'I’d take the four. ':'I’d leave the call at three for now. ')+'Dance ends at '+time(p.time)+' now, and Nana agreed to '+time(p.prior.time)+'. ';
+ if(state.prefs.doorUnclear&&!state.prefs.door){p.needsDoor=true;const first=nextEligible();addOrigin(lead+(first?'I’d ask '+person(first)+' first. ':'I’d leave the call at three for now. ')+'One detail before I send the ride request. Does Ava wait at the front desk or the side door?')}
+ else nextRequest(lead);
+}
+function answerDoor(value){if(!['front desk','side door'].includes(value)||!state.pickup.needsDoor)return;state.prefs.door=value;state.pickup.needsDoor=false;addOrigin('She waits at the '+value+'.','Maya');nextRequest('Got it. I’ll use the '+value+' for dance pickups. ')}
+function resolveRide(id,outcome){
+ const p=state.pickup,r=p.requests.find(x=>x.id===id);if(!r)return false;
+ if(r.status!=='pending'||r.rev!==p.revision||r.time!==p.time){return false}
+ if(!['yes','no','timeout'].includes(outcome))return false;
+ r.status=outcome;p.focusRecipient=r.to;scrollTargets.push('origin-log','helper-log');
+ if(outcome==='yes'){p.owner=r.to;const alreadyMoved=p.moved;p.moved=true;
+  addOrigin(person(r.to)+' said yes to '+time(r.time)+' at Rapids Dance. '+(alreadyMoved?'Your meeting stays at four.':'Your call is at four. ')+'Leo’s 5:30 aftercare pickup is still yours.');return true}
+ const prefix=outcome==='timeout'?'The reply window closed. '+person(r.to)+' hasn’t confirmed. ':person(r.to)+' passed. ';
+ nextRequest(prefix);return true;
+}
+function changeTime(value){
+ const p=state.pickup;if(!p.started||p.finished||![975,990,1005].includes(value)||p.time===value)return;
+ const old=p.time, wasOwner=p.owner;const pending=activeRequest();if(pending)pending.status='superseded';
+ p.prior={who:wasOwner,time:old};p.revision+=1;p.time=value;p.owner=null;p.needsDoor=false;
+ const lead='The studio changed pickup again, from '+time(old)+' to '+time(value)+'. '+(wasOwner?person(wasOwner)+' agreed to the old time. ':'The previous request has closed. ');
+ nextRequest(lead)
+}
+function finishRide(){const p=state.pickup;if(!p.owner||p.finished)return;p.finished=true;addOrigin(person(p.owner)+' confirmed Ava is home. Today’s ride is finished.')}
+function takeGap(){const p=state.pickup;if(phase()!=='gap'||p.moved)return;p.owner='Maya';addOrigin('I can get Ava. Keep my meeting at three.','Maya');addOrigin('Three stays on the calendar. You have Ava at '+time(p.time)+' and Leo at 5:30. I’ll put both pickup times on your plan.')}
+function replay(){state.pickup=newPickup()}
+function secondAppName(){return state.prefs.origin==='ChatGPT'?'Claude':'ChatGPT'}
+function secondAppRead(intent){
+ const p=state.pickup,r=activeRequest(),label=secondAppName(),at=time(p.time);
+ let text=p.finished?'Ava’s '+at+' ride is finished.':p.owner?person(p.owner)+' has Ava’s '+at+' ride.':r?'The '+at+' ride is open. '+person(r.to)+' has the request.':'The '+at+' ride still needs a driver.';
+ if(intent==='same')text+=' '+(p.moved?'Your meeting is already at four.':p.started&&r?'Your four o’clock request is already waiting on that ride. I’ll leave this with Kori.':p.started?'Your meeting is at three. The four o’clock move is still on hold.':'Maya hasn’t asked to move the meeting.');
+ p.secondRead={label,text,intent,rev:p.revision};
+}
+function secondSurface(){
+ const p=state.pickup;if(!p.started)return '';const label=secondAppName(),seen=p.secondRead;
+ return '<details><summary>Check the same plan from another app</summary><div class="optbody"><div><div class="eyebrow">Maya’s '+html(label)+' · simulated assistant</div><p class="small" style="margin-top:.3rem">The second assistant can read the current ride or check a duplicate meeting request.</p></div><div class="actions">'+smallBtn('Who has pickup?','second-app','read')+smallBtn('Try the same meeting move','second-app','same')+'</div>'+(seen?'<div class="note"><strong>Last reply from '+html(seen.label)+'</strong><br>'+html(seen.text)+'</div>':'')+'</div></details>'
+}
+function recordSnap(r){const txt='Can you pick up Ava at '+r.place+' at '+time(r.time)+' Tuesday? Meet her at the '+r.door+' and take her home.';return msg('Kori',txt,'in sms')+(r.status==='yes'?msg(person(r.to),'Yes, I can take the '+time(r.time)+' pickup.','user')+(state.pickup.finished&&state.pickup.owner===r.to&&r.rev===state.pickup.revision?msg(person(r.to),'Ava is home.','user'):''):r.status==='no'?msg(person(r.to),'I can’t take this one.','user'):r.status==='timeout'?msg('Reply window','Closed without a reply.','limit'):r.status==='superseded'?msg('Kori','The pickup time changed. This request is closed.','limit'):'')}
+function renderPickup(){
+ const p=state.pickup,c=state.prefs,tag=phase(),req=activeRequest();const who=p.focusRecipient,log=p.requests.filter(r=>r.to===who);
+ let originFoot='';if(tag==='idle')originFoot=btn('Send Maya’s request','start','primary');
+ if(tag==='question')originFoot=btn('Front desk','door','primary','front desk')+btn('Side door','door','','side door');
+ if(tag==='gap'&&!p.moved)originFoot=btn('I can take the ride','take-gap','primary');
+ if(tag==='covered'&&p.owner==='Maya')originFoot=btn('Confirm Ava is home','finish','soft');
+ const helperActions=req&&req.to===who?'<div class="actions">'+btn('Yes, I can','ride-yes','primary',req.id)+btn('I can’t','ride-no','',req.id)+'</div><div class="actions">'+smallBtn('No reply by cutoff','ride-timeout',req.id)+'</div>':'';
+ const confirmed=Boolean(p.owner),currentTitle=tag==='done'?'Ava is home.':confirmed?person(p.owner)+' has the ride.':'Who has Ava at '+time(p.time)+'?';
+ const tagWord=tag==='done'?'Completed':confirmed?'Confirmed':tag==='waiting'?'Awaiting a yes':tag==='question'?'Needs one detail':'Uncovered';
+ const collector=confirmed?person(p.owner):tag==='waiting'?'Waiting for '+person(req.to):'No confirmed driver';
+ const canFinish=confirmed&&!p.finished;
+ const origin='<article class="card" aria-label="Maya’s conversation">'+panelHead('Maya','Maya’s assistant',c.origin+' · simulated conversation')+'<div class="fact"><strong>Client message</strong><br>“Could do four today if that works for you.”</div>'+(p.originMessages.length?'<div id="origin-log" class="thread bubblelist">'+p.originMessages.map(m=>msg(m.role,m.txt,m.role==='Maya'?'user':'kori')).join('')+'</div>':'<div class="thread">'+msg('Maya’s draft','Can you move my three o’clock client meeting to four?','user')+'</div>')+'<div class="foot"><div class="actions">'+originFoot+'</div></div></article>';
+ const viewButtons='<div class="pick" aria-label="View simulated recipient">'+['Diego','Jo'].map(x=>'<button type="button" class="pillbtn '+(who===x?'active':'')+'" aria-pressed="'+(who===x)+'" data-act="recipient" data-val="'+x+'">'+html(person(x))+'</button>').join('')+'</div>';
+ const helper='<article class="card" aria-label="Recipient conversation">'+panelHead(who,person(who)+'’s '+((who==='Diego'&&c.diegoChannel!=='Text message')?'assistant':'messages'),(who==='Diego'?c.diegoChannel:'Text message')+' · simulated recipient')+'<div class="thread" style="padding-bottom:0">'+viewButtons+'</div>'+(log.length?'<div id="helper-log" class="thread bubblelist">'+log.map(recordSnap).join('')+'</div>':'<div class="empty"><b>'+(!p.started?'Ready for the next request.':'No new ride request here.')+'</b><span>'+html(who==='Jo'?'Her old yes was for 5:30.':(!p.started?'Diego sees a request here when Kori asks him.':'Only requests addressed to Diego appear here.'))+'</span></div>')+'<div class="foot">'+helperActions+(canFinish&&p.owner===who?'<div class="actions">'+btn('Confirm Ava is home','finish','soft')+'</div>':'')+'</div></article>';
+ const ledger='<aside class="card ledger"><div class="eyebrow">Shared household plan</div><h2>Tuesday afternoon</h2><dl><div class="row"><dt>Ava · dance pickup</dt><dd>'+time(p.time)+' p.m. · '+html(collector)+'</dd><span class="seal '+(confirmed?'yes':'')+'">'+tagWord+'</span></div><div class="row"><dt>Maya · work calendar</dt><dd>'+clockRange(p.moved?960:900,p.moved?1020:960)+' p.m. · Busy</dd></div><div class="row"><dt>Leo · aftercare pickup</dt><dd>5:30 p.m. · Maya</dd></div></dl><p class="small">The Riveras keep dinner at six. A confirmed ride stays open until the driver marks it complete.</p></aside>';
+ const timing=p.started&&!p.finished?'<details><summary>Change the pickup time</summary><div class="optbody"><p class="small">A new studio update requires a fresh yes, even after someone has accepted.</p><div class="actions">'+[975,990,1005].map(n=>smallBtn('Move to '+time(n),'time',n,p.time===n)).join('')+'</div></div></details>':'';
+ const evidence=p.requests.filter(r=>r.status!=='pending').map(r=>'<div class="contextline"><b>'+html(person(r.to))+' · '+time(r.time)+'</b><div>'+html({yes:'Accepted that exact ride',no:'Declined',timeout:'Reply window closed',superseded:'Replaced by a new time',revoked:'Permission withdrawn'}[r.status]||r.status)+(r.rev!==p.revision?' · earlier version':'')+'</div></div>').join('');const old=p.requests.find(r=>r.rev!==p.revision);
+ return intro('The Rivera family · A Tuesday in May',currentTitle,'Dance ends an hour early. Maya wants to take the four o’clock slot her client offered.')+'<section class="section"><div class="layout">'+origin+helper+ledger+'</div><div class="extras">'+timing+secondSurface()+'<details><summary>Change the setup or replay</summary><div class="optbody"><div class="rowcontrols">'+selectBox('Maya asks in','origin',c.origin,[['Claude','Claude'],['ChatGPT','ChatGPT'],['Kori','Kori']],p.started)+selectBox('Diego receives requests by','diegoChannel',c.diegoChannel,[['Text message','Text message'],['ChatGPT','ChatGPT']],p.started)+selectBox('Studio instructions','doorUnclear',c.doorUnclear?'unclear':'given',[['given','Door listed on notice'],['unclear','Door missing from notice']],p.started)+'</div><div class="actions">'+btn('Replay pickup','replay','','',!p.started)+'<span class="small">Replay keeps saved family preferences.</span></div></div></details><details><summary>See the agreement history</summary><div class="optbody"><div><div class="contextline"><b>Nana Jo · 5:30</b><div>Original ride accepted. The studio subsequently moved pickup to 4:30.</div></div>'+evidence+(req?'<div class="contextline"><b>'+html(person(req.to))+' · '+time(req.time)+'</b><div>Waiting for a reply.</div></div>':'')+'</div>'+(old?'<div class="actions">'+smallBtn('Try a late yes for '+time(old.time),'stale',old.id)+'</div><p class="small" id="stale-result" role="status"></p>':'')+'</div></details></div></section>'
+}
+const areaLabels={do:'Do',defer:'Defer',delegate:'Delegate',letgo:'Let go',automate:'Automate',replace:'Replace'};
+const taskSamples={
+ Maya:["Sign Leo’s field trip form before 8 tomorrow","Shop for next month’s winter coats","Renew the minivan registration","Volunteer for the optional bake sale","Reorder the usual dog food monthly","Deep-clean the bathroom tonight"],
+ Diego:["Sign Leo’s field trip form before 8 tomorrow","Shop for next month’s winter coats","Buy the teacher gift cards","Volunteer for the optional bake sale","Reorder the usual dog food monthly","Deep-clean the bathroom tonight"],
+ Jo:["Confirm my ride tomorrow morning","Shop for next month’s winter coats","Renew the minivan registration","Volunteer for the optional bake sale","Reorder my usual dog food monthly","Deep-clean the bathroom tonight"]
+};
+function routeTask(raw,speaker){
+ const s=raw.toLowerCase(),gifts=/teacher.*gift|gift cards?/.test(s),car=/registration|renew.*minivan|oil.change/.test(s);
+ if((s.includes('optional')||/bake sale|extra shift|extra signup/.test(s))&&!/must|required/.test(s))return {action:'letgo',explanation:'Dinner and recital practice already have that evening. I’d pass on this one.'};
+ if(/usual|reorder|monthly|every month|recurring/.test(s)&&/dog food|detergent|filter|supplies/.test(s))return {action:'automate',explanation:'Set a monthly reminder to approve the usual order. You keep the final tap.'};
+ if(/deep.clean|bathroom|homemade|scratch/.test(s))return {action:'replace',explanation:/bathroom|clean/.test(s)?'A ten-minute sink and counter reset meets the family’s weekday standard. Save the rest.':'Store-bought counts for class treats. Choose the version that leaves the evening free.'};
+ if(car&&speaker!=='Diego')return {action:'delegate',to:'Diego',explanation:'Diego handles the minivan. I’ll ask him to renew it and file the receipt.'};
+ if(gifts&&speaker!=='Jo')return {action:'delegate',to:'Jo',explanation:'Nana offered to handle teacher gifts. I’ll ask her to pick out the cards and confirm when they’re ready.'};
+ if(car||gifts)return {action:'do',explanation:car?'You own vehicle renewals. A paid renewal and a saved receipt close this out.':'You offered to take teacher gifts. Pick the cards and let the family know when they’re ready.'};
+ if(/coat|next (month|week)|later|sometime/.test(s))return {action:'defer',explanation:/coat/.test(s)?'The current coats still fit. Put a size check on the first weekend next month.':'The date leaves some room. Set it aside for the next planning check.'};
+ if(/field trip|sign.*form|by tomorrow|due today|before 8|confirm my ride/.test(s))return {action:'do',explanation:/trip|form/.test(s)?'The school needs the signed form before the bus list closes. Send it tonight, then it’s off your mind.':'This has a near-term commitment. Handle it before the next deadline.'};
+ return {action:'defer',uncertain:true,explanation:'I’d give this some breathing room. Does someone need it by tomorrow?'}
+}
+function collectTasks(text,speaker){
+ const split=text.split(/\r?\n|;+/).map(x=>x.replace(/^\s*[-•]\s*/,'').trim()).filter(Boolean).slice(0,18);
+ const added=[];for(const raw of split){const key=raw.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  if(!key||state.tasks.some(t=>t.key===key&&t.speaker===speaker))continue;
+  const pick=routeTask(raw,speaker);const record={id:'t'+(++state.taskSeq),key,raw:raw.slice(0,220),speaker,...pick,status:pick.action==='delegate'?'awaiting':'proposed'};
+  state.tasks.push(record);added.push(record);
+ }
+ const handed=added.find(t=>t.status==='awaiting');if(handed)taskReceiver=handed.to;return added.length
+}
+function actionsForTask(t,askOne){
+ if(t.uncertain&&t.id===askOne)return '<div class="actions">'+smallBtn('Due tomorrow','task-soon',t.id)+smallBtn('Can wait','task-later',t.id)+'</div>';
+ if(t.uncertain)return '<span class="small">Provisional. Kori is clarifying one item at a time.</span>';
+ if(t.status==='awaiting')return '<span class="small">Request sent to '+html(person(t.to))+'. Waiting for a yes.</span>';
+ if(t.status==='accepted')return '<span class="small">Confirmed by '+html(person(t.to))+'.</span>';
+ if(t.status==='declined'||t.status==='expired')return '<span class="small">'+(t.status==='declined'?html(person(t.to))+' passed.':'The reply window closed.')+' I’d keep this on the family list until someone takes it.</span>';
+ if(t.status==='applied')return '<span class="small">Choice saved in the demo.</span>';
+ const calls={do:'Mark done',defer:'Set aside',letgo:'Let this go',replace:'Use the simpler version',automate:'Add the monthly reminder'};
+ return '<div class="actions">'+smallBtn(calls[t.action]||'Accept', 'task-apply',t.id)+'</div>'
+}
+function taskDecision(id,action){const t=state.tasks.find(x=>x.id===id);if(!t)return false;
+ if(t.status==='awaiting'&&['task-yes','task-no','task-expire'].includes(action)&&t.to===taskReceiver){t.status=action==='task-yes'?'accepted':action==='task-no'?'declined':'expired';return true}
+ if(t.speaker!==taskSpeaker)return false;
+ if(t.uncertain&&['task-soon','task-later'].includes(action)){
+  t.uncertain=false;t.action=action==='task-soon'?'do':'defer';t.explanation=action==='task-soon'?'There’s a person waiting by tomorrow. I’d handle this before the next optional item.':'You confirmed it can wait. I’ll leave it for your next planning check.';return true
+ }
+ if(action==='task-apply'&&t.status==='proposed'&&!t.uncertain){t.status='applied';return true}return false;
+}
+function taskSection(){
+ const mine=state.tasks.filter(t=>t.speaker===taskSpeaker);const needs=mine.find(t=>t.uncertain);const texts=state.tasks.filter(t=>t.to===taskReceiver);const draft=draftBy[taskSpeaker]??'';
+ const rows=mine.map(t=>'<div class="resultrow"><span class="route '+t.action+'">'+areaLabels[t.action]+'</span><div><b>'+html(t.raw)+'</b><p>'+html(t.explanation)+'</p>'+actionsForTask(t,needs?.id)+'</div></div>').join('');
+ const receiverRows=texts.map(t=>'<div class="resultrow"><span class="route delegate">Request</span><div><b>'+html(t.to==='Diego'?'Minivan registration':'Teacher gift cards')+'</b><p>'+html(t.to==='Diego'?'Can you renew the minivan registration and file the receipt?':'Can you pick out the teacher gift cards and confirm when they’re ready?')+'</p>'+(t.status==='awaiting'?'<div class="actions">'+smallBtn('Yes, I can','task-yes',t.id)+smallBtn('I can’t','task-no',t.id)+smallBtn('No reply','task-expire',t.id)+'</div>':'<span class="small">'+html({accepted:'You accepted. Kori updated the person who asked.',declined:'You declined. Kori reopened the task.',expired:'The request expired. The task still needs an owner.'}[t.status]||'Request closed.')+'</span>')+'</div></div>').join('');
+ return intro('Kori assistant · Household triage','What can come off today?','Drop in the things you’re carrying. Kori will suggest what to keep, hand off, simplify, or let go.')+'<section class="twocol section"><article class="card"><div class="inner"><div class="eyebrow">Your conversation</div><h2>Give it to Kori</h2>'+selectBox('Speaking as','taskSpeaker',taskSpeaker,[['Maya','Maya'],['Diego','Diego'],['Jo','Nana Jo']])+'<label class="field" for="task-input" style="margin-top:1rem">One item per line</label><textarea class="dump" id="task-input" maxlength="2400" placeholder="Sign the field trip form before 8 tomorrow">'+html(draft)+'</textarea><div class="actions">'+btn('Ask Kori','task-submit','primary')+btn('Load six examples','task-sample')+'</div><div class="small" id="task-feedback" role="status" style="margin-top:.6rem"></div></div></article><article class="card"><div class="inner"><div class="eyebrow">'+html(person(taskSpeaker))+'’s view</div><h2>Kori’s recommendations</h2>'+(mine.length?rows:'<p class="realcopy">The Riveras have a full Tuesday. Pickup is fixed, the field trip form has a deadline, and a 10-minute bathroom reset counts.</p>')+'</div></article><article class="card" style="grid-column:1/-1"><div class="inner"><div class="eyebrow">Handoff</div><h2>The recipient’s view</h2><div class="rowcontrols" style="max-width:360px">'+selectBox('Simulated recipient','taskReceiver',taskReceiver,[['Diego','Diego'],['Jo','Nana Jo']])+'</div>'+(texts.length?receiverRows:'<p class="small" style="margin-top:.6rem">New delegated requests for '+html(person(taskReceiver))+' appear here automatically.</p>')+'</div></article></section>'
+}
+function dataRow(label,detail){return '<div class="contextline"><b>'+html(label)+'</b><p>'+html(detail)+'</p></div>'}
+function brainContent(){
+ const c=state.prefs,p=state.pickup;let details='',settings='';
+ if(brainViewer==='Work'){
+  details=dataRow('Maya’s availability',clockRange(p.moved?960:900,p.moved?1020:960)+' p.m. · Busy');
+ }else if(brainViewer==='Jo'){
+  details=dataRow('My ride preferences','Weekday afternoons before dark. Side streets work for me.')+dataRow('My offers','I’m happy to take teacher gifts and bake with the kids.');
+  const myRequests=p.requests.filter(r=>r.to==='Jo');details+=dataRow('My ride requests',myRequests.length?myRequests.map(r=>'Ava · '+time(r.time)+' p.m. · '+r.place+' · '+r.door+' ('+({yes:'accepted',no:'declined',timeout:'expired',superseded:'old time',pending:'open',revoked:'closed'}[r.status]||r.status)+')').join('. '):'The earlier ride was Ava at 5:30. There is no new ride request in my messages.');
+ }else{
+  details=dataRow('Family values','Unhurried dinners at six. Show up for recitals. Make room for time outside.')+dataRow('Ava, 9','Dance at Rapids on 8th Street. She wants to know who will be there when class ends.')+dataRow('Leo, 5','A familiar adult at aftercare at 5:30. Give him a heads-up if that changes.')+dataRow('Maya','Presence and creative time. Tuesday is full. Thursday pottery and a midday Riverside walk are worth keeping.')+dataRow('Diego','Reliable handoffs. Leaves Hartley at '+time(Number(c.siteEnd))+' today. It takes 12 minutes to the studio.')+dataRow('Nana Jo','Weekday afternoon rides before dark. She also offered to handle teacher gifts.');
+  settings='<article class="card"><div class="inner"><div class="eyebrow">Household controls</div><h2>What Kori may use</h2><p class="small">These choices change the demo. Use Replay pickup to try a different afternoon.</p><div class="optbody" style="padding:.75rem 0 0">'+selectBox('First person to ask for a ride','first',c.first,[['Diego','Diego, when he can get there'],['Jo','Nana Jo, when she can get there']])+selectBox('Diego’s site ends','siteEnd',c.siteEnd,[[975,'4:15 p.m.'],[1005,'4:45 p.m.']],p.started)+selectBox('Nana can receive new ride requests','nanaRide',c.nanaRide?'yes':'no',[['yes','Allowed'],['no','Paused']])+selectBox('Saved dance pickup spot','door',c.door,[['','No saved preference'],['front desk','Front desk'],['side door','Side door']])+'</div><p class="small" style="margin-top:.7rem">A saved pickup spot stays here across rehearsals. Pausing new requests closes an outstanding request and retains past messages.</p></div></article>';
+ }
+ const selector='<div class="preset">'+[['Maya','Maya'],['Diego','Diego'],['Jo','Nana’s view'],['Work','Work calendar']].map(v=>'<button type="button" class="pillbtn '+(brainViewer===v[0]?'active':'')+'" aria-pressed="'+(brainViewer===v[0])+'" data-act="perspective" data-val="'+v[0]+'">'+v[1]+'</button>').join('')+'</div>';
+ return intro('Family brain · Sharing preview','Who gets to see what?','Choose a perspective to see the information that person or tool receives in this demo.')+selector+'<section class="twocol section"><article class="card"'+(!settings?' style="grid-column:1/-1"':'')+'><div class="inner"><div class="eyebrow">'+html(brainViewer==='Work'?'Work calendar':person(brainViewer)+'’s view')+'</div><h2>'+html(brainViewer==='Work'?'Shared availability':brainViewer==='Jo'?'My arrangements':'The Rivera household')+'</h2>'+details+'</div></article>'+settings+'</section>'
+}
+function render(){
+ const previousFocus=document.activeElement,oldAct=previousFocus?.dataset.act,oldValue=previousFocus?.dataset.val,oldSelect=previousFocus?.dataset.select;
+ const opened=new Set([...main.querySelectorAll('details[open]')].map(el=>el.querySelector('summary')?.textContent));
+ const positions={};for(const log of main.querySelectorAll('.bubblelist'))positions[log.id]=log.scrollTop;
+ main.innerHTML=page==='pickup'?renderPickup():page==='tasks'?taskSection():brainContent();
+ for(const n of document.querySelectorAll('[data-tab]'))n.dataset.tab===page?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current');
+ for(const el of main.querySelectorAll('details'))if(opened.has(el.querySelector('summary')?.textContent))el.open=true;
+ for(const node of main.querySelectorAll('.bubblelist'))node.scrollTop=scrollTargets.includes(node.id)?node.scrollHeight:(positions[node.id]||0);
+ scrollTargets=[];if(!storageAvailable){const f=document.querySelector('.footer p');f.textContent='Fictional family and simulated apps. Browser storage is unavailable here, so changes last for this open tab. No messages, bookings, or purchases leave this demo.'}
+ if(oldAct||oldSelect){const el=[...main.querySelectorAll('button,select')].find(x=>oldSelect?x.dataset.select===oldSelect:x.dataset.act===oldAct&&x.dataset.val===oldValue);if(el&&!el.disabled)el.focus({preventScroll:true})}
+}
+function noticeOnly(txt){document.querySelector('#announce').textContent=txt}
+document.addEventListener('click',event=>{
+ const target=event.target.closest('button');if(!target||target.disabled)return;
+ const act=target.dataset.act,val=target.dataset.val;
+ if(target.dataset.tab){page=target.dataset.tab;render();main.focus({preventScroll:true});return}
+ if(!act)return;
+ if(act==='start'){startPickup();publish('Maya’s request processed.');return}
+ if(act==='door'){answerDoor(val);publish('Pickup detail saved.');return}
+ if(act==='recipient'){state.pickup.focusRecipient=val;publish('Showing '+person(val)+'’s messages.');return}
+ if(['ride-yes','ride-no','ride-timeout'].includes(act)){const result=resolveRide(val,act.slice(5));if(result)publish('Household plan updated.');else noticeOnly('That old reply cannot change this plan.');return}
+ if(act==='stale'){const changed=resolveRide(val,'yes');const el=document.querySelector('#stale-result');if(el)el.textContent=changed?'Reply processed.':'That yes was for the earlier request. The current plan stayed as it was.';noticeOnly(el?.textContent||'Earlier request ignored.');return}
+ if(act==='finish'){finishRide();publish('Ava is home.');return}
+ if(act==='take-gap'){takeGap();publish('Maya confirmed the ride.');return}
+ if(act==='time'){changeTime(Number(val));publish('New pickup time recorded.');return}
+ if(act==='second-app'){secondAppRead(val);publish('Second assistant checked the current household plan.');return}
+ if(act==='replay'){replay();publish('Pickup replay ready.');return}
+ if(act==='perspective'){brainViewer=val;render();return}
+ if(act==='task-sample'){draftBy[taskSpeaker]=taskSamples[taskSpeaker].join('\n');render();document.querySelector('#task-input').focus();return}
+ if(act==='task-submit'){const draft=document.querySelector('#task-input')?.value||'';const count=collectTasks(draft,taskSpeaker);if(count)draftBy[taskSpeaker]='';publish(count?'Recommendations ready.':'No new items added.');const f=document.querySelector('#task-feedback');if(f)f.textContent=count?count+(count===1?' new item.':' new items.'):(draft.trim()?'Those items are already on your list.':'Enter an item or load the examples.');return}
+ if(act.startsWith('task-')){if(taskDecision(val,act))publish('Task updated.');return}
+ const dialog=document.querySelector('#confirm-reset');
+ if(act==='reset-all'){dialog.showModal();return}
+ if(act==='cancel-reset'){dialog.close();return}
+ if(act==='confirm-reset'){dialog.close();state=makeState();page='pickup';brainViewer='Maya';taskSpeaker='Maya';taskReceiver='Diego';draftBy={};publish('Demo reset.');main.focus();return}
+});
+document.addEventListener('input',event=>{if(event.target.id==='task-input')draftBy[taskSpeaker]=event.target.value});
+window.addEventListener('storage',event=>{if(event.key===KEY&&event.newValue){state=restore();render();noticeOnly('The household plan was updated in another tab.')}});
+document.addEventListener('change',event=>{
+ const id=event.target.dataset.select,val=event.target.value;if(!id)return;
+ if(id==='taskSpeaker'){taskSpeaker=val;render();return}
+ if(id==='taskReceiver'){taskReceiver=val;render();return}
+ const prefs=state.prefs;
+ if(id==='nanaRide'){
+  prefs.nanaRide=val==='yes';const r=activeRequest();if(!prefs.nanaRide&&r&&r.to==='Jo'){r.status='revoked';nextRequest('Nana’s new ride requests are paused. ')}
+ }else if(id==='siteEnd'){if(!state.pickup.started)prefs.siteEnd=Number(val)}
+ else if(id==='doorUnclear'){if(!state.pickup.started)prefs.doorUnclear=val==='unclear'}
+ else if(id==='origin'||id==='diegoChannel'){if(!state.pickup.started)prefs[id]=val}
+ else if(id==='first'||id==='door'){prefs[id]=val;if(id==='door'&&val&&state.pickup.needsDoor)answerDoor(val)}
+ publish('Preference updated.');
+});
+render();
+</script>
+</body>
+</html>
